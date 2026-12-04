@@ -48,46 +48,48 @@ function Product() {
         <h4>Product List</h4>
         {message && (<div className="alert alert-info text-center">{message}</div>)}
         {error && (<div className="alert alert-danger" role="alert">{error}</div>)}
-        <table className="table table-striped">
-            <thead>
-                <tr>
-                    <th>Product Id</th>
-                    <th>Product Code</th>
-                    <th>Product Name</th>
-                    <th>Product Price</th>
-                    <th>View</th>
-                    <th>Delete</th>
-                </tr>
-            </thead>
-            <tbody>
-                {products.map(prod => (
-                    <tr key={prod.productId}>
-                        <td>{prod.productId}</td>
-                        <td>{prod.productCode}</td>
-                        <td>{prod.productName}</td>
-                        <td>{prod.price}</td>
-                        <td>
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                onClick={() => navigate(`/product-view/${prod.productId}`, { state: { product: prod } })}
-                            >
-                                View
-                            </button>
-                        </td>
-                        <td>
-                            <button
-                                type="button"
-                                className="btn btn-danger"
-                                onClick={() => deleteProduct(prod.productId)}
-                            >
-                                Delete
-                            </button>
-                        </td>
+        <div className="table-responsive">
+            <table className="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Product Id</th>
+                        <th>Product Code</th>
+                        <th>Product Name</th>
+                        <th>Product Price</th>
+                        <th>View</th>
+                        <th>Delete</th>
                     </tr>
-                ))}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {products.map(prod => (
+                        <tr key={prod.productId}>
+                            <td>{prod.productId}</td>
+                            <td>{prod.productCode}</td>
+                            <td>{prod.productName}</td>
+                            <td>{prod.price}</td>
+                            <td>
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    onClick={() => navigate(`/product-view/${prod.productId}`, { state: { product: prod } })}
+                                >
+                                    View
+                                </button>
+                            </td>
+                            <td>
+                                <button
+                                    type="button"
+                                    className="btn btn-danger"
+                                    onClick={() => deleteProduct(prod.productId)}
+                                >
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
 
     </>);
 }

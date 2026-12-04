@@ -25,15 +25,24 @@ function DiscountOffer() {
         return () => clearInterval(intervalId);
     }, [isChecked]);
 
-    return (<>
-
-        <div className="offer" style={{ backgroundColor:"yellow", fontSize: "30px"}}>
-            <input type="checkbox" checked={isChecked} onChange={(e) => handleChange(e)} /> Please Select
-            <h5>Offer Price</h5>
-            <p>Price: INR <b id="price">{offerPrice}</b></p>
-        </div>
-
-    </>)
+    return (
+        <section className="offer-card">
+            <label className="offer-toggle">
+                <input
+                    className="form-check-input"
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={handleChange}
+                />
+                <span>Enable live offer updates</span>
+            </label>
+            <h5>Today's offer price</h5>
+            <div className="offer-price">
+                <span>Price in INR</span>
+                <strong id="price">{offerPrice}</strong>
+            </div>
+        </section>
+    );
 }
 
 export default DiscountOffer;

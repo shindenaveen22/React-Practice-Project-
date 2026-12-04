@@ -16,27 +16,27 @@ const filteredProduct = selectCategory
 useEffect(() => {
     onupdate(filteredProduct.length);
 }, [filteredProduct.length, onupdate]);
-    return(<>
-    <table className="table table-striped">
-        <thead>
-            <tr>
-                <th>productId</th>
-                <th>productName</th>
-                <th>price</th>
-                <th>productCode</th>
-                <th>category</th>
-                <th>View</th>
-            </tr>
-        </thead>
-        <tbody>
-            {filteredProduct.map((prod)=>(
-               <ProductDetail product={prod} key={prod.productId} />
-            ))}
-        </tbody>
-    </table>
-    
-    
-    </>)
+    return(
+    <div className="table-responsive">
+        <table className="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Product Id</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Product Code</th>
+                    <th>Category</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+                {filteredProduct.map((prod)=>(
+                   <ProductDetail product={prod} key={prod.productId} />
+                ))}
+            </tbody>
+        </table>
+    </div>
+    )
 }
 
 export default ProductList;
