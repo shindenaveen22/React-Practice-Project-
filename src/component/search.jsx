@@ -21,7 +21,7 @@ function Search () {
 
     return(<>
     <h4>This is category selection</h4>
-    <select name="" id="" onChange={(e)=>handleChange(e)}>
+    <select className="form-select category-select" name="category" onChange={(e)=>handleChange(e)}>
         <option value="">--Select</option>
         {category.map((cat)=>(
             <option  key={cat.id} value={cat.id}>{cat.categoryName}</option>

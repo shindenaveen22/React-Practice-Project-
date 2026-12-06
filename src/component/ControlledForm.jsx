@@ -67,7 +67,7 @@ function ControlledFrom (){
                 </div>
                 <div className="form-group">
                     <label htmlFor="">Category</label>
-                    <select name="category" id="" value={product.category} onChange={onHandleChange}>
+                    <select className="form-select" name="category" value={product.category} onChange={onHandleChange}>
                            <option value="">--Select</option>
                         {category.map((cat)=>(
                             <option key={cat.id} value={cat.id}>{cat.categoryName}</option>
