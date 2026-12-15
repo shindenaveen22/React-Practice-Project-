@@ -15,7 +15,6 @@ const handleSubmit = (e) => {
     button.style.backgroundColor = "red";
     setTimeout(() => {
         button.value = "Click Me";
-        button.style.backgroundColor = "royalblue";
         setFullName("");
     }, 3000);
 }
@@ -32,7 +31,7 @@ const handleSubmit = (e) => {
     <input type="text" name="" id="" value={fullName} onChange={handleChange} />
     <hr /> <i>{fullName}</i>
     <hr />
-     <input type="submit" className='btn btn-primary' value="Click me " onClick={handleSubmit} />
+     <input type="submit" className='btn btn-danger' value="Click me " onClick={handleSubmit} />
     
     
     </>)
